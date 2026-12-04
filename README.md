@@ -16,7 +16,13 @@ Which customers who bought recently are likely to stop buying in the next 90 day
 
 ## Data
 
-The source is the Online Retail II dataset of invoice level transactions from a UK based online retailer. After cleaning (cancelled orders, missing customer IDs, and invalid quantities and prices removed), the working file has 779,425 rows and 5,878 customers.
+The source is the Online Retail II dataset from the UCI Machine Learning Repository: https://archive.ics.uci.edu/dataset/502/online+retail+ii
+
+It contains 1,067,371 invoice level transactions from a UK based online retailer between 1 December 2009 and 9 December 2011. The company mainly sells all occasion gift ware, and many of its customers are wholesalers. The dataset is licensed under CC BY 4.0.
+
+Citation: Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D
+
+After cleaning (cancelled orders, missing customer IDs, and invalid quantities and prices removed), the working file has 779,425 rows and 5,878 customers. The cleaned file is about 75 MB, so it is not stored in this repository.
 
 ## Approach
 
@@ -112,7 +118,7 @@ The model ranks customers by risk. The business cost decides where to draw the l
 
 ## How to reproduce
 
-1. Place `cleaned_online_retail.csv` in the project folder.
+1. Download the raw dataset from the UCI link in the Data section, apply the cleaning steps described there, and save the result as `cleaned_online_retail.csv` in the project folder. The engineered table used for modeling, `churn_features.csv`, is included in this repository.
 2. Run the notebook from top to bottom. All steps use `random_state=42`.
 3. The final model is saved as `churn_model.joblib`. To load it in a new session, first define the `skewed` list and the `log_transform` function from the notebook, because the saved pipeline depends on them.
 

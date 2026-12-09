@@ -1,6 +1,6 @@
 # Customer Churn Prediction for an Online Retailer
 
-Author: Paul Macharia
+Author: Maina Macharia
 
 ## Business question
 
